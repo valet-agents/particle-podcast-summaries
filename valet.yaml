@@ -1,0 +1,67 @@
+name: particle-podcast-summaries
+display_name: Particle Podcast Summaries
+description: >-
+  A Slack bot that turns any podcast into a tight, sourced recap.
+  @mention it with a show, an episode, or just a topic — it pulls
+  the transcript from Particle, distills the moments that mattered,
+  and posts the answer in-thread.
+category: research
+
+example:
+  prompt: "Summarize the latest Acquired episode."
+
+story:
+  hero: "Stop pretending you listened to the podcast."
+  subheadline: >-
+    @mention the bot in Slack with a show or topic. It pulls the
+    transcript from Particle, distills the 5 moments that mattered,
+    and posts the recap in-thread — with a deep link to the source.
+  steps:
+    - role: trigger
+      title: "Someone asks about a podcast in Slack."
+      body: >-
+        '@summarize the latest Acquired episode' — @mention the
+        bot in any channel it's invited to.
+      catalog: slack
+    - role: action
+      title: "Reads the transcript. Distills the moments."
+      body: >-
+        Resolves the show on Particle, fetches the right episode,
+        and pulls the quotes that matter — grounded in transcript.
+      catalog: particle-mcp
+    - role: outcome
+      title: "Posts a 5-bullet recap in-thread."
+      body: >-
+        Tight summary, key quotes with timestamps, and a deep link
+        back to the episode on Particle so anyone can verify or
+        keep listening.
+      catalog: slack
+
+connectors:
+  - catalog: particle-mcp
+    description: >-
+      The Particle MCP server. Resolves podcasts by name, lists
+      episodes, fetches full episode metadata and transcripts, and
+      searches dialogue across the catalog. OAuth — no API token to
+      manage.
+    ui:
+      headline: "Connect Particle for podcast intelligence."
+      blurb: >-
+        One-click OAuth. Particle indexes podcasts with searchable
+        transcripts, speaker attribution, and episode metadata —
+        the agent uses it to ground every recap in real audio.
+      done_note: "Particle connected"
+
+channels:
+  - catalog: slack
+    description: >-
+      The agent gets its own Slack bot. Invite it to any channel
+      where teammates want to ask about podcasts. It only replies
+      when @mentioned and only posts in the originating thread.
+    ui:
+      headline: "Give the bot a home in Slack."
+      blurb: >-
+        Per-agent Slack app with its own identity. Invite it to a
+        focused channel like #podcasts, or anywhere people swap
+        episode recommendations.
+      done_note: "Bot ready — invite it to a channel"
